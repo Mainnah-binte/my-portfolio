@@ -1,3 +1,4 @@
+
 :root {
     --primary-color: darkcyan;
     --primary-hover: #006b6b;
@@ -19,7 +20,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 20px;
+    scroll-padding-top: 90px;
 }
 
 body {
@@ -27,6 +28,7 @@ body {
     background-color: var(--background-color);
     color: var(--text-color);
     line-height: 1.7;
+    overflow-x: hidden;
 }
 
 header {
@@ -63,11 +65,20 @@ nav a {
     text-decoration: none;
     font-weight: bold;
     transition: color 0.3s ease;
-    font-size: 20px;
+    font-size: 18px;
 }
 
 nav a:hover {
     color: #ccffff;
+}
+
+.menu {
+    display: none;
+    color: white;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
 }
 
 section {
@@ -154,7 +165,6 @@ section h2::after {
 
 .about-content p {
     color: darkslategray;
-    max-width: none;
     margin: 0 0 15px;
 }
 
@@ -184,17 +194,49 @@ section h2::after {
 }
 
 #projects {
+    display: block;
+}
+
+.filter-buttons {
     display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0 30px;
+}
+
+.filter-btn {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 0;
+    padding: 10px 20px;
+    border: 1px solid darkslategrey;
+    border-radius: 6px;
+    background-color: white;
+    color: darkslategrey;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background-color: darkslategrey;
+    color: white;
+}
+
+#project-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
     flex-wrap: wrap;
     gap: 25px;
 }
 
-#projects h2 {
-    width: 100%;
-}
-
 #projects article {
     flex: 1 1 250px;
+    max-width: 350px;
+    min-width: 0;
     background-color: var(--card-color);
     padding: 28px;
     border: 1px solid var(--border-color);
@@ -266,18 +308,7 @@ footer p {
 
 @media (max-width: 768px) {
     header {
-        padding: 18px 5%;
-    }
-
-    nav {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    nav ul {
-        gap: 20px;
-        flex-wrap: wrap;
-        justify-content: center;
+        padding: 16px 5%;
     }
 
     section {
@@ -308,27 +339,54 @@ footer p {
         flex-direction: column;
     }
 
-    #projects {
-        flex-direction: column;
+    #project-container {
+        gap: 20px;
     }
 
     #projects article {
-        flex: 1 1 auto;
-        width: 100%;
+        flex: 1 1 220px;
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
+    header {
+        padding: 12px 5%;
+    }
+
+    nav {
+        flex-direction: row;
+        position: relative;
+    }
+
     nav h1 {
         font-size: 24px;
     }
 
+    .menu {
+        display: block;
+    }
+
     nav ul {
-        gap: 13px;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        position: absolute;
+        top: calc(100% + 12px);
+        right: 0;
+        width: 100%;
+        background-color: var(--primary-color);
+        padding: 18px;
+        gap: 15px;
+        border-radius: 8px;
+        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    nav ul.open {
+        display: flex;
     }
 
     nav a {
-        font-size: 14px;
+        font-size: 15px;
     }
 
     section {
@@ -356,8 +414,25 @@ footer p {
         font-size: 12px;
     }
 
-    #projects article {
-        padding: 22px;
+    .filter-buttons {
+        gap: 8px;
+        margin: 20px 0 25px;
     }
 
+    .filter-btn {
+        padding: 9px 14px;
+        font-size: 14px;
+    }
+
+    #project-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #projects article {
+        width: 100%;
+        max-width: 100%;
+        flex: 1 1 auto;
+        padding: 22px;
+    }
 }
