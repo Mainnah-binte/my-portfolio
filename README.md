@@ -1,6 +1,6 @@
-# My Personal Portfolio Website
+# My Portfolio Website
 
-A responsive personal portfolio website built using HTML and CSS.
+A modern, responsive personal portfolio website built using HTML, CSS, and JavaScript.
 
 ## About the Project
 
@@ -8,25 +8,34 @@ This is my personal portfolio website where I introduce myself, showcase my skil
 
 ## Features
 
-- Personal introduction and profile picture
-- About Me section
-- Technical skills
-- Project showcase
-- Contact information
-- Responsive layout
-- Smooth scrolling
-- Hover effects
+- Responsive design for desktop and mobile devices
+- About, Projects, and Contact sections
+- Mobile hamburger navigation menu
+- Dynamic project cards generated from a JavaScript array
+- Project filtering by technology
+- Interactive hover effects
+- Smooth in-page navigation
 
 ## Technologies Used
 
 - HTML5
 - CSS3
+- JavaScript
 
 ## Projects
 
 1. **WeGuard** – A personal safety and emergency assistance mobile application.
 2. **MediBuddy** – A medicine-order website.
 3. **Personal Portfolio** – My personal portfolio website.
+
+## What I Learned
+
+- Responsive design and media queries
+- JavaScript DOM manipulation
+- Event listeners and CSS class toggling
+- Arrays and objects
+- Dynamic content rendering
+- Array filtering
 
 ## Live Website
 
